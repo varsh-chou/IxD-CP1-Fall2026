@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies in the Oven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: "Fredoka", Arial, sans-serif; background: #FDEBD3; color: #6B3F22; line-height: 1.6; font-size: 18px; }
+        main { max-width: 860px; margin: 0 auto; padding: 32px 24px 60px; }
+        h1 { font-size: 46px; font-weight: 600; margin: 0 0 4px; }
+        .subtitle { color: #9A6A45; margin: 0 0 28px; }
+        h2 { font-size: 28px; font-weight: 600; margin: 48px 0 12px; }
+        .card { background: #FFF8EE; border: 3px solid #6B3F22; border-radius: 22px; padding: 20px 24px; box-shadow: 6px 8px 0 #EAD3B6; margin: 16px 0; }
+        iframe { width: 100%; aspect-ratio: 800 / 640; border: 3px solid #6B3F22; border-radius: 22px; box-shadow: 6px 8px 0 #EAD3B6; background: #FFF8EE; }
+        img { width: 100%; display: block; border-radius: 16px; }
+        .caption { font-size: 16px; color: #9A6A45; margin: 8px 4px 0; }
+        .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        code { background: #F2C48D; padding: 1px 7px; border-radius: 8px; font-size: 16px; }
+        ul { padding-left: 22px; }
+        li { margin-bottom: 8px; }
+        .tip { background: #D9EEDB; }
+    </style>
+</head>
+<body>
+<main>
+
+    <h1>Cookies in the Oven</h1>
+    <p class="subtitle">An interactive baking system made with p5.js</p>
+
+    <iframe src="index.html" title="Cookies in the Oven sketch"></iframe>
+    <p class="caption">Click the tray to drop dough. Move the slider under the tray to change the oven heat.</p>
+
+    <h2>Why cookies</h2>
+    <div class="card">
+        <p>I love to bake. There's something satisfying about putting dough in the oven and watching it slowly turn into something golden and warm. With Thanksgiving coming up, I've been in a real baking mood, so when this assignment asked me to pick a system to model, a tray of cookies in the oven felt like the right choice.</p>
+        <p>Baking cookies is also a real system. Every cookie bakes on its own, but they affect each other too. If you put the dough too close together, the cookies spread into each other on the tray. The oven heat changes how fast everything happens. I wanted to see if I could recreate that with code.</p>
+    </div>
+    <!-- To add your own baking photos: put the photo in the images folder, then add a line like this one:
+         <img src="images/my-cookies.jpg" alt="Cookies I baked">
+         <p class="caption">A sentence about your photo.</p>  -->
+
+    <h2>How the system works</h2>
+    <div class="card">
+        <ul>
+            <li><strong>Each cookie is an object.</strong> I made a <code>Cookie</code> class. Every cookie knows where it is, how big it has spread, how baked it is, and where its chocolate chips are.</li>
+            <li><strong>Cookies affect each other.</strong> Every frame, the sketch checks every pair of cookies. If two cookies touch, both stop spreading, just like real cookies on a crowded tray.</li>
+            <li><strong>The oven heat affects everything.</strong> Higher heat makes every cookie spread and turn golden faster, and the oven glows more orange.</li>
+        </ul>
+    </div>
+
+    <h2>How you control it</h2>
+    <div class="card">
+        <ul>
+            <li><strong>Direct control:</strong> click the tray to drop a ball of dough right where you click.</li>
+            <li><strong>Indirect control:</strong> move the slider to change the oven heat. You don't touch the cookies, but they all bake faster or slower.</li>
+        </ul>
+    </div>
+
+    <h2>Watching it bake</h2>
+    <div class="stages">
+        <div class="card">
+            <img src="images/stage-1-dough.png" alt="Small balls of dough on the tray">
+            <p class="caption">1. Fresh dough. Every cookie starts as a small pale ball.</p>
+        </div>
+        <div class="card">
+            <img src="images/stage-2-spreading.png" alt="Cookies spreading and turning golden">
+            <p class="caption">2. Spreading. The cookies grow and start to turn golden.</p>
+        </div>
+        <div class="card">
+            <img src="images/stage-3-golden.png" alt="Golden brown cookies">
+            <p class="caption">3. Done. Cookies on their own grow big. Cookies close together stop early.</p>
+        </div>
+    </div>
+
+    <h2>What happens on its own</h2>
+    <div class="card">
+        <img src="images/stage-4-crowded.png" alt="A crowded tray with big and small cookies">
+        <p class="caption">A crowded tray. I never told any cookie how big to be.</p>
+        <p>This is the emergent part of the system. I never drew the final tray. The cookies only follow two simple rules: spread while baking, and stop when you touch another cookie. On a crowded tray, some cookies end up big and some stay small, depending on who they bumped into first. The final pattern comes from where you click and how hot the oven is.</p>
+    </div>
+
+    <h2>UML diagram</h2>
+    <div class="card">
+        <img src="images/uml.png" alt="UML diagram of the sketch and the Cookie class">
+        <p class="caption">The sketch holds many cookies. You control the sketch by clicking and moving the slider. Cookies that touch stop each other from spreading.</p>
+    </div>
+
+    <h2>Flowchart</h2>
+    <div class="card">
+        <img src="images/flowchart.png" alt="Flowchart of what happens every frame">
+        <p class="caption">Every frame, each cookie bakes and gets drawn, every pair is checked for touching, and a click adds new dough.</p>
+    </div>
+
+    <h2>My process</h2>
+    <div class="card">
+        <p>I started by thinking about what actually happens when cookies bake: the dough spreads, it browns over time, and the heat speeds everything up. Then I drew the UML diagram to figure out what a cookie needs to know (its position, size, and how baked it is) and what it needs to do (bake, check if it's touching another cookie, and draw itself).</p>
+        <p>Next I built the <code>Cookie</code> class and kept all the cookies in an array. Clicking adds a new cookie with <code>push()</code>. I added the slider last so you can change the heat. The hardest part was making cookies stop when they touch. I used two loops to check every pair of cookies, and <code>abs()</code> to find how far apart they are. If they're closer than their sizes, both stop spreading.</p>
+        <p>My first version made the cookies too dark, so they looked burnt. I lowered how brown they can get so they stop at golden brown, which looks a lot more like cookies I'd actually want to eat.</p>
+    </div>
+
+</main>
+</body>
+</html>
