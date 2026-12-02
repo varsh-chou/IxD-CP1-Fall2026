@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snow in the Wind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #F3F6FB; color: #24304F; line-height: 1.6; font-size: 17px; }
+        main { max-width: 820px; margin: 0 auto; padding: 40px 24px 60px; }
+        h1, h2 { font-family: "Fredoka", Arial, sans-serif; font-weight: 600; }
+        h1 { font-size: 40px; margin: 0 0 4px; }
+        h2 { font-size: 24px; margin: 40px 0 10px; }
+        .subtitle { color: #6A7898; margin: 0 0 24px; }
+        .card { background: #FFFFFF; border: 1px solid #D9E1EF; border-radius: 14px; padding: 16px 22px; margin: 12px 0; }
+        iframe { width: 100%; aspect-ratio: 800 / 710; border: 1px solid #D9E1EF; border-radius: 14px; background: #19233F; }
+        img { width: 100%; display: block; border-radius: 10px; }
+        .caption { font-size: 15px; color: #6A7898; margin: 8px 2px 0; }
+        .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        code { background: #E6ECF7; padding: 1px 6px; border-radius: 6px; font-size: 15px; }
+        ul { padding-left: 22px; margin: 6px 0; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+<main>
+
+    <h1>Snow in the Wind</h1>
+    <p class="subtitle">A p5.js sketch of snowfall pushed by wind and gravity</p>
+
+    <iframe src="index.html" title="Snow in the Wind sketch"></iframe>
+    <p class="caption">Move the first slider to change the wind (left or right). Move the second slider to change gravity. Watch the snow pile up on the ground.</p>
+
+    <h2>The idea</h2>
+    <div class="card">
+        <p>It's December, so I wanted to make snow. Snowfall is a good way to show natural forces, because every flake is pushed by two of them at once: gravity pulls it down, and wind pushes it sideways. The snow also changes its environment. Over time, it piles up on the ground.</p>
+    </div>
+
+    <h2>How it works</h2>
+    <div class="card">
+        <ul>
+            <li><strong>Each snowflake is an object.</strong> A <code>Snowflake</code> class keeps track of its position, its speed, and its size. Position and speed are both vectors made with <code>createVector()</code>.</li>
+            <li><strong>Forces are vectors too.</strong> Gravity is <code>createVector(0, gravity)</code>, pointing down. Wind is <code>createVector(wind, 0)</code>, pointing left or right.</li>
+            <li><strong>Forces change the speed.</strong> Every frame, <code>applyForce()</code> adds each force to the flake's speed, and then the speed is added to its position.</li>
+            <li><strong>Air slows it down.</strong> Every frame the speed is multiplied by 0.9, so the flakes float instead of speeding up forever.</li>
+            <li><strong>Snow builds up.</strong> When a flake reaches the ground, the snow on the ground gets a little taller, and the flake starts again at the top.</li>
+        </ul>
+    </div>
+
+    <h2>Controls</h2>
+    <div class="card">
+        <ul>
+            <li><strong>Wind slider:</strong> from -10 (strong wind to the left) to 10 (strong wind to the right). At 0 the snow falls straight down.</li>
+            <li><strong>Gravity slider:</strong> from 1 (light, floaty snow) to 10 (heavy snow that falls fast and piles up quicker).</li>
+        </ul>
+    </div>
+
+    <h2>How it evolved</h2>
+    <div class="stages">
+        <div class="card">
+            <img src="images/1-gravity-only.png" alt="Snow falling straight down">
+            <p class="caption">1. Gravity only. Every flake was the same size and fell straight down at the same speed. It looked flat and fake.</p>
+        </div>
+        <div class="card">
+            <img src="images/2-wind.png" alt="Snow blowing to the right">
+            <p class="caption">2. Adding wind. A second force vector pushes the flakes sideways, and the snow started to slant.</p>
+        </div>
+        <div class="card">
+            <img src="images/3-flake-sizes.png" alt="Snowflakes in different sizes">
+            <p class="caption">3. Different sizes. Bigger flakes get pulled harder by gravity, so they fall faster. Now the snow has depth.</p>
+        </div>
+        <div class="card">
+            <img src="images/4-snow-piles-up.png" alt="Snow piled up on the ground">
+            <p class="caption">4. Snow piles up. Every flake that lands makes the ground a little taller, so you can see the force changing the environment.</p>
+        </div>
+    </div>
+
+    <h2>Real or exaggerated?</h2>
+    <div class="card">
+        <p>I wanted the snow to feel natural, but I exaggerated a few things so the forces would be easier to see.</p>
+        <ul>
+            <li><strong>Bigger flakes fall faster.</strong> Real snowflakes of different sizes fall at similar speeds. I made big flakes fall faster on purpose, because it makes the snow look deeper, like some flakes are closer to you than others.</li>
+            <li><strong>The snow piles up fast.</strong> Real snow takes hours to build up. Here it takes about a minute, so you can actually see it happen.</li>
+            <li><strong>The wind is very strong.</strong> At the ends of the slider, the snow almost blows sideways. That makes the wind force obvious.</li>
+        </ul>
+    </div>
+
+    <h2>Shortcuts that helped</h2>
+    <div class="card">
+        <ul>
+            <li><strong>Air resistance as one line.</strong> Instead of real air physics, I multiply the speed by 0.9 every frame. My first version didn't have this, and the flakes kept speeding up until they shot down like rain. This one line made them float.</li>
+            <li><strong>Reusing flakes.</strong> When a flake lands, I send it back to the top instead of making a new one. The sketch always has 300 flakes, so it never slows down.</li>
+            <li><strong>Wrapping the sides.</strong> When the wind blows a flake off one side, it comes back on the other. Without this, strong wind would blow all the snow away.</li>
+            <li><strong>The ground is one rectangle.</strong> Instead of keeping every landed flake, the ground is a single white rectangle that gets taller. It looks like a pile of snow and is much simpler.</li>
+        </ul>
+    </div>
+
+</main>
+</body>
+</html>
