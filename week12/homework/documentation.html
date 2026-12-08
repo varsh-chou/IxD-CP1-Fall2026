@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snow Angel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #F3F6FB; color: #24304F; line-height: 1.6; font-size: 17px; }
+        main { max-width: 820px; margin: 0 auto; padding: 40px 24px 60px; }
+        h1, h2, h3 { font-family: "Fredoka", Arial, sans-serif; font-weight: 600; }
+        h1 { font-size: 40px; margin: 0 0 4px; }
+        h2 { font-size: 24px; margin: 40px 0 10px; }
+        h3 { font-size: 19px; margin: 18px 0 4px; }
+        .subtitle { color: #6A7898; margin: 0 0 24px; }
+        .card { background: #FFFFFF; border: 1px solid #D9E1EF; border-radius: 14px; padding: 16px 22px; margin: 12px 0; }
+        iframe { width: 100%; aspect-ratio: 640 / 480; border: 1px solid #D9E1EF; border-radius: 14px; background: #EEF4FC; }
+        img { width: 100%; display: block; border-radius: 10px; }
+        .caption { font-size: 15px; color: #6A7898; margin: 8px 2px 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        code { background: #E6ECF7; padding: 1px 6px; border-radius: 6px; font-size: 15px; }
+        ul { padding-left: 22px; margin: 6px 0; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+<main>
+
+    <h1>Snow Angel</h1>
+    <p class="subtitle">Make a snow angel with your arms, no snow needed</p>
+
+    <iframe src="index.html" title="Snow Angel prototype" allow="camera"></iframe>
+    <p class="caption">Allow the camera, then sit back so the webcam can see your head, shoulders, and hands. Sweep your arms up and down like you're making a snow angel.</p>
+
+    <h2>Proposal</h2>
+    <div class="card">
+        <h3>Concept</h3>
+        <p>Snow Angel lets you make a snow angel on screen using only your arms. Sitting in front of the webcam, you sweep your arms up and down, and an angel gets pressed into a field of digital snow.</p>
+
+        <h3>Why</h3>
+        <p>Making snow angels is one of my favorite winter memories, but you need real snow and you have to lie down in it. I wanted to keep the feeling of sweeping your arms through snow and make it something you can do anywhere, even in the Bay Area where it doesn't snow.</p>
+
+        <h3>How you interact with it</h3>
+        <ul>
+            <li><strong>Your body is the controller.</strong> There's no mouse, keyboard, or anything plugged in. The webcam watches your shoulders and hands.</li>
+            <li><strong>Raise your arms</strong> and the wings open. The higher your arms go, the bigger the wings get.</li>
+            <li><strong>Lower your arms</strong> and the wings stay, just like snow stays pressed after you move.</li>
+            <li><strong>Keep sweeping</strong> and the angel gets darker, like snow being packed down harder.</li>
+        </ul>
+
+        <h3>Goals for the first prototype</h3>
+        <ul>
+            <li>The angel responds to my arms right away.</li>
+            <li>A few arm sweeps make a shape that clearly looks like a snow angel.</li>
+            <li>It works sitting down, using only my upper body.</li>
+        </ul>
+
+        <h3>Challenges</h3>
+        <ul>
+            <li><strong>Jumpy tracking:</strong> the webcam tracking jumps around a lot, so drawing exactly where my hands are looks messy.</li>
+            <li><strong>Framing:</strong> the webcam needs to see my shoulders and hands, so I have to sit back from the screen.</li>
+        </ul>
+
+        <h3>Future ideas</h3>
+        <ul>
+            <li>Falling snow that slowly fills the angel back in.</li>
+            <li>A way to clear the snow and start a new angel.</li>
+            <li>A standing version where your legs open the bottom of the angel too.</li>
+        </ul>
+    </div>
+
+    <h2>Ideation</h2>
+    <div class="card">
+        <img src="images/goal.png" alt="A snow angel with fan-shaped wings, a fan of legs, a head, and a body">
+        <p class="caption">The goal: a simple snow angel with fan-shaped wings, legs spread out like a skirt, a body, and a head.</p>
+    </div>
+    <div class="card">
+        <img src="images/how-it-works.png" alt="Diagram: arms, webcam, ml5 bodyPose, arm height, wings">
+        <p class="caption">How it works: the webcam sees my arms, ml5 bodyPose finds my shoulders and wrists, and how high my arms are decides how far the wings open.</p>
+    </div>
+    <div class="card">
+        <img src="images/body-points.png" alt="The upper body points the webcam tracks">
+        <p class="caption">The points ml5 tracks on my upper body. I only need my shoulders and wrists, so it works sitting down.</p>
+    </div>
+
+    <h2>Building the prototype</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="images/step-1-snow.png" alt="The empty snow screen">
+            <p class="caption">1. Setting up the snow background and turning on the webcam.</p>
+        </div>
+        <div class="card">
+            <img src="images/step-2-first-try.png" alt="Blurry marks from my first try">
+            <p class="caption">2. My first try drew marks right where my hands were. It turned into blurry blobs, so I changed my approach.</p>
+        </div>
+        <div class="card">
+            <img src="images/step-3-wings.png" alt="The angel with wings partly open">
+            <p class="caption">3. Using arm height instead. Raising my arms partway opens the wings partway.</p>
+        </div>
+        <div class="card">
+            <img src="images/step-4-finished.png" alt="The finished dark snow angel">
+            <p class="caption">4. Arms all the way up and a few more sweeps. The wings are fully open and the angel is dark.</p>
+        </div>
+    </div>
+
+    <h2>How the code works</h2>
+    <div class="card">
+        <ul>
+            <li><strong>Webcam:</strong> <code>createCapture(VIDEO)</code> turns on the camera, flipped like a mirror.</li>
+            <li><strong>Body tracking:</strong> <code>ml5.bodyPose()</code> loads the model and <code>detectStart()</code> keeps checking the webcam. Each time it finds me, <code>handleResults()</code> gets my shoulder and wrist positions.</li>
+            <li><strong>Arm height:</strong> I compare each wrist to its shoulder and turn it into a number from 0 (arm down) to 1 (arm over my head).</li>
+            <li><strong>Wings only grow:</strong> if my arm goes higher than before, the wing opens more. If I lower it, the wing stays.</li>
+            <li><strong>Getting darker:</strong> the variable <code>pressed</code> adds up how much my arms move. The <code>fill()</code> color goes down as <code>pressed</code> goes up, so the angel darkens with every sweep.</li>
+            <li><strong>Drawing the angel:</strong> the wings and legs are <code>arc()</code> shapes in <code>PIE</code> mode so they look like fans. The body and head are <code>ellipse()</code> shapes.</li>
+        </ul>
+    </div>
+
+    <h2>What I learned</h2>
+    <div class="card">
+        <p>At first I tried drawing marks exactly where the webcam saw my hands. Because the tracking jumps around, it came out blurry and messy every time. Switching to just how high my arms are made the angel clean and easy to control, and it still feels like sweeping through snow.</p>
+        <p>Next, I want to add falling snow and a way to start over.</p>
+    </div>
+
+</main>
+</body>
+</html>
