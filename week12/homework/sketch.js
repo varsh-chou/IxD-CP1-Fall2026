@@ -1,6 +1,6 @@
 let video
 let classifier
-let label = "waiting..."
+let label = "loading model..."
 
 // your Teachable Machine link (keep the / at the end)
 let modelURL = "https://teachablemachine.withgoogle.com/models/hWYM1dDzv/"
@@ -14,13 +14,20 @@ let messageTimer = 0    // how many more frames to show the message
 let inAir = false       // is the pancake flying?
 let airTimer = 0        // how long it has been in the air
 
-async function setup() {
+function setup() {
   createCanvas(640, 480)
 
   video = createCapture(VIDEO, {flipped: true})
   video.size(640, 480)
   video.hide()
-  classifier = await ml5.imageClassifier(modelURL + "model.json", {flipped: true})
+
+  // load the model in the background so the game shows up right away
+  classifier = ml5.imageClassifier(modelURL + "model.json", {flipped: true}, modelReady)
+}
+
+// runs once the Teachable Machine model has loaded
+function modelReady(){
+  label = "nothing"
   classifier.classifyStart(video, gotResult)
 }
 
@@ -72,7 +79,7 @@ function draw() {
     }
 
     // doing a different move before the bar is full
-    if(progress < 100 && label != goal && label != "nothing" && label != "waiting..."){
+    if(progress < 100 && label != goal && label != "nothing" && label != "loading model..."){
       progress -= 0.3
       message = "Oops, wrong move!"
       messageTimer = 60
@@ -209,4 +216,71 @@ function draw() {
 
   // step dots: one for each step
   fill(238, 132, 150)
-  ellipse(290, 95, 12,
+  ellipse(290, 95, 12, 12)
+  if(cookStep < 2){
+    fill(240, 222, 196)
+  }
+  ellipse(320, 95, 12, 12)
+  if(cookStep < 3){
+    fill(240, 222, 196)
+  }
+  ellipse(350, 95, 12, 12)
+
+  // timer bar while the pancake is in the air
+  if(cookStep == 3 && inAir == true){
+    fill(255)
+    rect(200, 392, 300, 24)
+    fill(225, 70, 60)
+    rect(203, 395, (150 - airTimer)*1.96, 18)
+  }
+
+  // progress bar: pink while filling, red when it's full
+  if(cookStep < 3){
+    fill(255)
+    rect(200, 392, 300, 24)
+    if(progress < 100){
+      fill(238, 132, 150)
+      rect(203, 395, progress*2.94, 18)
+    }
+    if(progress >= 100){
+      fill(225, 70, 60)
+      rect(203, 395, 294, 18)
+    }
+  }
+
+  // feedback
+  if(label == goal && progress < 100){
+    fill(90, 160, 100)
+    textStyle(BOLD)
+    textSize(22)
+    text("Great!", 565, 412)
+    textStyle(NORMAL)
+  }
+
+  // pop-up message in the middle
+  if(messageTimer > 0){
+    fill(255)
+    rect(120, 150, 400, 60)
+    fill(225, 70, 60)
+    if(message == "Perfect!" || message == "Nice catch!"){
+      fill(90, 160, 100)
+    }
+    textStyle(BOLD)
+    textSize(30)
+    text(message, 320, 192)
+    textStyle(NORMAL)
+    messageTimer -= 1
+  }
+  fill(140, 110, 90)
+  textSize(16)
+  text("I see: " + label, 350, 448)
+
+  // small webcam view with a white frame
+  fill(255)
+  rect(16, 372, 136, 104)
+  image(video, 20, 376, 128, 96)
+}
+
+function gotResult(results){
+  label = results[0].label.trim().toLowerCase()
+}

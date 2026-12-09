@@ -196,6 +196,13 @@
     <div class="card">
         <p>The Teachable Machine part is done: I trained a model on my hand poses, connected it to p5.js with ml5.js, and the game reacts to what it sees. The game steps, timers, and pop-ups all work.</p>
         <p>The hand motions might need to be rethought. Some poses are too similar, so the model mixes them up, and Teachable Machine only looks at one picture at a time, so it can't capture real motions like whisking in a circle or flipping with a flick.</p>
+        <h3>Known issues</h3>
+        <ul>
+            <li><strong>Loading:</strong> the game stayed blank while the model loaded, so it looked broken. I changed it to show the kitchen right away with "loading model..." until the model is ready.</li>
+            <li><strong>Pose mix-ups:</strong> the model still guesses wrong sometimes, especially between pour and flip, so you can get "Oops" while doing the right move.</li>
+            <li><strong>Catch:</strong> the catch pose needs more training pictures to work every time, so flip and catch can be hard to finish.</li>
+            <li><strong>Lighting:</strong> it works best in the same room and light I trained it in. Somewhere else, it gets a lot less accurate.</li>
+        </ul>
         <p>The next version might work better with ml5 handPose or bodyPose instead. They track where my hands and arms actually are, so the game could check real movement:</p>
         <ul>
             <li><strong>Whisk:</strong> handPose follows my hand moving in a circle.</li>
