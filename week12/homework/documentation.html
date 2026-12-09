@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snow Angel</title>
+    <title>Pancake Time</title>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        body { margin: 0; font-family: Arial, sans-serif; background: #F3F6FB; color: #24304F; line-height: 1.6; font-size: 17px; }
-        main { max-width: 820px; margin: 0 auto; padding: 40px 24px 60px; }
-        h1, h2, h3 { font-family: "Fredoka", Arial, sans-serif; font-weight: 600; }
-        h1 { font-size: 40px; margin: 0 0 4px; }
-        h2 { font-size: 24px; margin: 40px 0 10px; }
-        h3 { font-size: 19px; margin: 18px 0 4px; }
-        .subtitle { color: #6A7898; margin: 0 0 24px; }
-        .card { background: #FFFFFF; border: 1px solid #D9E1EF; border-radius: 14px; padding: 16px 22px; margin: 12px 0; }
-        iframe { width: 100%; aspect-ratio: 640 / 480; border: 1px solid #D9E1EF; border-radius: 14px; background: #EEF4FC; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #FFF6EC; color: #5A3C32; line-height: 1.6; font-size: 17px; }
+        main { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+        h1 { font-family: "Fredoka", Arial, sans-serif; font-weight: 600; font-size: 42px; color: #E57A93; margin: 0 0 4px; }
+        h2 { font-family: "Fredoka", Arial, sans-serif; font-weight: 600; font-size: 26px; margin: 44px 0 10px; }
+        h3 { font-family: "Fredoka", Arial, sans-serif; font-weight: 600; font-size: 19px; margin: 18px 0 4px; }
+        .subtitle { color: #96786E; margin: 0 0 24px; }
+        .card { background: #FFFFFF; border: 2px solid #F6C4C0; border-radius: 16px; padding: 16px 22px; margin: 12px 0; }
+        iframe { width: 100%; aspect-ratio: 640 / 480; border: 2px solid #F6C4C0; border-radius: 16px; background: #FFF1DE; }
         img { width: 100%; display: block; border-radius: 10px; }
-        .caption { font-size: 15px; color: #6A7898; margin: 8px 2px 0; }
+        .caption { font-size: 15px; color: #96786E; margin: 8px 2px 0; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-        code { background: #E6ECF7; padding: 1px 6px; border-radius: 6px; font-size: 15px; }
+        .grid .card { margin: 0; }
+        code { background: #FDE8E4; padding: 1px 6px; border-radius: 6px; font-size: 15px; }
         ul { padding-left: 22px; margin: 6px 0; }
         li { margin-bottom: 8px; }
     </style>
@@ -26,99 +26,190 @@
 <body>
 <main>
 
-    <h1>Snow Angel</h1>
-    <p class="subtitle">Make a snow angel with your arms, no snow needed</p>
+    <h1>Pancake Time</h1>
+    <p class="subtitle">A cooking game you play with only your hands</p>
 
-    <iframe src="index.html" title="Snow Angel prototype" allow="camera"></iframe>
-    <p class="caption">Allow the camera, then sit back so the webcam can see your head, shoulders, and hands. Sweep your arms up and down like you're making a snow angel.</p>
+    <iframe src="index.html" title="Pancake Time prototype" allow="camera"></iframe>
+    <p class="caption">Allow the camera and wait a few seconds for the model to load. Then follow the banner: make a fist to whisk, a tipped C shape to pour, raise one hand to flip, and cup both hands to catch.</p>
 
     <h2>Proposal</h2>
     <div class="card">
         <h3>Concept</h3>
-        <p>Snow Angel lets you make a snow angel on screen using only your arms. Sitting in front of the webcam, you sweep your arms up and down, and an angel gets pressed into a field of digital snow.</p>
+        <p>Pancake Time is a small cooking game inspired by Cooking Mama. Instead of a controller, you use hand poses in front of your webcam to whisk the batter, pour it into the pan, flip the pancake, and catch it. Pop-ups tell you when you did great and when you messed up.</p>
 
         <h3>Why</h3>
-        <p>Making snow angels is one of my favorite winter memories, but you need real snow and you have to lie down in it. I wanted to keep the feeling of sweeping your arms through snow and make it something you can do anywhere, even in the Bay Area where it doesn't snow.</p>
+        <p>Cooking games are fun because the moves feel like real cooking. I wanted to see if a machine learning model could recognize my hands well enough that I don't need any controller at all, just the same motions I'd use in a real kitchen.</p>
 
-        <h3>How you interact with it</h3>
+        <h3>How you play</h3>
         <ul>
-            <li><strong>Your body is the controller.</strong> There's no mouse, keyboard, or anything plugged in. The webcam watches your shoulders and hands.</li>
-            <li><strong>Raise your arms</strong> and the wings open. The higher your arms go, the bigger the wings get.</li>
-            <li><strong>Lower your arms</strong> and the wings stay, just like snow stays pressed after you move.</li>
-            <li><strong>Keep sweeping</strong> and the angel gets darker, like snow being packed down harder.</li>
+            <li><strong>Whisk:</strong> make a fist. The bar fills and the lumps in the batter disappear.</li>
+            <li><strong>Pour:</strong> make a C shape tipped sideways. Batter pours in and the pancake spreads.</li>
+            <li><strong>Stop at the right time:</strong> when the banner says "Stop!", drop your hand. Keep going too long and you get "Oh no, too much!" and have to redo the step.</li>
+            <li><strong>Flip and catch:</strong> raise one hand to toss the pancake up, then cup both hands to catch it before the timer runs out.</li>
+            <li><strong>Wrong pose:</strong> you get "Oops, wrong move!" and the bar goes down.</li>
         </ul>
+    </div>
 
-        <h3>Goals for the first prototype</h3>
-        <ul>
-            <li>The angel responds to my arms right away.</li>
-            <li>A few arm sweeps make a shape that clearly looks like a snow angel.</li>
-            <li>It works sitting down, using only my upper body.</li>
-        </ul>
-
-        <h3>Challenges</h3>
-        <ul>
-            <li><strong>Jumpy tracking:</strong> the webcam tracking jumps around a lot, so drawing exactly where my hands are looks messy.</li>
-            <li><strong>Framing:</strong> the webcam needs to see my shoulders and hands, so I have to sit back from the screen.</li>
-        </ul>
-
-        <h3>Future ideas</h3>
-        <ul>
-            <li>Falling snow that slowly fills the angel back in.</li>
-            <li>A way to clear the snow and start a new angel.</li>
-            <li>A standing version where your legs open the bottom of the angel too.</li>
-        </ul>
+    <h2>Inspiration</h2>
+    <div class="card">
+        <img src="images/cooking-mama-reference.png" alt="Cooking Mama game screenshot used as reference">
+        <p class="caption">Reference: Cooking Mama. I loved how every cooking step is its own small mini game with a simple motion, a timer, and quick feedback like "Great!" or "Oops." I used it as my starting point for the steps, the progress bar, and the pop-up messages, but with hand poses instead of a game controller.</p>
     </div>
 
     <h2>Ideation</h2>
     <div class="card">
-        <img src="images/goal.png" alt="A snow angel with fan-shaped wings, a fan of legs, a head, and a body">
-        <p class="caption">The goal: a simple snow angel with fan-shaped wings, legs spread out like a skirt, a body, and a head.</p>
+        <img src="images/how-it-works.png" alt="Diagram: hand, webcam, Teachable Machine, label, game">
+        <p class="caption">How it works: the webcam takes a picture of my hand, my Teachable Machine model guesses which pose it is, and the game reacts to that guess.</p>
     </div>
     <div class="card">
-        <img src="images/how-it-works.png" alt="Diagram: arms, webcam, ml5 bodyPose, arm height, wings">
-        <p class="caption">How it works: the webcam sees my arms, ml5 bodyPose finds my shoulders and wrists, and how high my arms are decides how far the wings open.</p>
+        <img src="images/hand-poses.png" alt="The 5 hand poses: nothing, whisk, pour, flip, catch">
+        <p class="caption">The 5 poses I trained. I picked shapes that look very different from each other so the model wouldn't mix them up.</p>
     </div>
     <div class="card">
-        <img src="images/body-points.png" alt="The upper body points the webcam tracks">
-        <p class="caption">The points ml5 tracks on my upper body. I only need my shoulders and wrists, so it works sitting down.</p>
+        <img src="images/game-flow.png" alt="Game flow: whisk, pour, flip, catch, done, with OOPS, TOO MUCH, and DROPPED IT">
+        <p class="caption">How the game plays, including the ways you can mess up.</p>
     </div>
 
-    <h2>Building the prototype</h2>
+    <h2>Answering the brief</h2>
+    <div class="card">
+        <h3>What can the technology do?</h3>
+        <p>Teachable Machine is great at telling apart a few hand shapes that look really different, like a fist, a flat hand, and two hands together. Training is fast, and it works in the browser with ml5.js, so I could test changes right away.</p>
+
+        <h3>What can't it do?</h3>
+        <ul>
+            <li>It only sees one picture at a time, so it can't understand motion. It can't tell if I'm actually whisking in a circle or just holding up a fist.</li>
+            <li>It doesn't know where my hand is on the screen or how high it is. It only gives a label, like "whisk".</li>
+            <li>It gets confused when the lighting or background changes from when I trained it.</li>
+        </ul>
+
+        <h3>How subtle can the variations be?</h3>
+        <p>Not very subtle. Big differences, like one hand up versus two hands together, work well. Small differences, like a C shape versus a flat hand, get mixed up unless I record a lot of pictures in the same spot I play in.</p>
+
+        <h3>What's easy and what's hard?</h3>
+        <ul>
+            <li><strong>Easy:</strong> training a model, getting a label, and using it to fill a bar or switch steps.</li>
+            <li><strong>Hard:</strong> anything that depends on motion or timing, like a real flip. I had to break the flip into two poses, toss and catch, so the model could follow it.</li>
+        </ul>
+
+        <h3>Big idea and backup plans</h3>
+        <img src="images/plans.png" alt="Plan A, Plan B, Plan C, and what works if nothing else does">
+        <p class="caption">Plan A is a full cooking game with real motion, which this technology can't do on its own. Plan B is what I built. Plan C and the last backup use fewer poses, so they would still work if the model struggled.</p>
+    </div>
+
+    <h2>Exploring the technology: what didn't work</h2>
     <div class="grid">
         <div class="card">
-            <img src="images/step-1-snow.png" alt="The empty snow screen">
-            <p class="caption">1. Setting up the snow background and turning on the webcam.</p>
+            <img src="images/explore-label-mismatch.png" alt="The game showing I see: Whisk with an Oops message">
+            <p class="caption">The model said "Whisk", but the game didn't count it and even said "Oops, wrong move!" The class name had a capital letter and an extra space, so it didn't match. I made the code ignore spaces and capitals.</p>
         </div>
         <div class="card">
-            <img src="images/step-2-first-try.png" alt="Blurry marks from my first try">
-            <p class="caption">2. My first try drew marks right where my hands were. It turned into blurry blobs, so I changed my approach.</p>
+            <img src="images/explore-mixed-up.png" alt="Oops, wrong move while trying to pour">
+            <p class="caption">While I was pouring, the model sometimes guessed "flip" instead, so I got "Oops, wrong move!" even when I was doing it right. Poses that look alike get mixed up.</p>
         </div>
         <div class="card">
-            <img src="images/step-3-wings.png" alt="The angel with wings partly open">
-            <p class="caption">3. Using arm height instead. Raising my arms partway opens the wings partway.</p>
+            <img src="images/one-frame.png" alt="Four frames of a fist moving in a circle, each labeled whisk">
+            <p class="caption">Teachable Machine can't see whisking as a motion. A fist that isn't moving still counts as whisking.</p>
         </div>
         <div class="card">
-            <img src="images/step-4-finished.png" alt="The finished dark snow angel">
-            <p class="caption">4. Arms all the way up and a few more sweeps. The wings are fully open and the angel is dark.</p>
+            <h3>Other things that didn't work</h3>
+            <ul>
+                <li>My first idea used real kitchen tools (a fork, a cup, a spatula). I changed it to hands only.</li>
+                <li>At first the flip was one flat-hand pose, and it barely showed on screen, so it felt like nothing happened. Flip and catch made it a real moment.</li>
+                <li>I closed Teachable Machine without saving the project and lost my training pictures, so I had to retrain.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>Process</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="images/process-1-first.png" alt="First version with a bowl of batter">
+            <p class="caption">1. First working version: holding the right pose fills the bar and moves to the next step.</p>
+        </div>
+        <div class="card">
+            <img src="images/process-2-stop.png" alt="The Stop warning with batter splashing">
+            <p class="caption">2. Making it harder: when the bar is full you have to stop, or the batter splashes everywhere.</p>
+        </div>
+        <div class="card">
+            <img src="images/process-3-one-pose-flip.png" alt="Pancake lifting off the pan">
+            <p class="caption">3. The first flip was one pose. The pancake just popped up and changed color, so it didn't feel like flipping.</p>
+        </div>
+        <div class="card">
+            <img src="images/process-4-burnt.png" alt="A burnt pancake">
+            <p class="caption">4. Flipping too long burned the pancake. This gave the flip a way to fail.</p>
+        </div>
+        <div class="card">
+            <img src="images/process-5-flip-catch.png" alt="The pancake in the air with the catch timer">
+            <p class="caption">5. Splitting it into flip and catch. Now you toss it up and have to catch it before the red timer runs out.</p>
+        </div>
+    </div>
+
+    <h2>Final prototype</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="images/final-whisk.png" alt="Whisking the batter">
+            <p class="caption">Whisk: the bar fills and the lumps disappear.</p>
+        </div>
+        <div class="card">
+            <img src="images/final-pour.png" alt="Pouring batter into the pan">
+            <p class="caption">Pour: the batter pours in and the pancake spreads.</p>
+        </div>
+        <div class="card">
+            <img src="images/final-stop.png" alt="The Stop warning with a full red bar">
+            <p class="caption">Stop: the bar is full, so drop your hand before it's too much.</p>
+        </div>
+        <div class="card">
+            <img src="images/final-flip.png" alt="The pancake flying up">
+            <p class="caption">Flip: the pancake flies up and the catch timer starts.</p>
+        </div>
+        <div class="card">
+            <img src="images/final-catch.png" alt="The pancake coming down golden side up">
+            <p class="caption">Catch it: the pancake comes down golden side up.</p>
+        </div>
+        <div class="card">
+            <img src="images/final-oops.png" alt="Oops, wrong move message">
+            <p class="caption">Oops: a wrong pose shows a warning and the bar goes down.</p>
+        </div>
+        <div class="card">
+            <img src="images/final-dropped.png" alt="Oh no, you dropped it message">
+            <p class="caption">Dropped it: no catch in time, so flip again.</p>
+        </div>
+        <div class="card">
+            <img src="images/final-done.png" alt="Finished stack of pancakes">
+            <p class="caption">Done: a stack of pancakes with syrup and butter.</p>
         </div>
     </div>
 
     <h2>How the code works</h2>
     <div class="card">
         <ul>
-            <li><strong>Webcam:</strong> <code>createCapture(VIDEO)</code> turns on the camera, flipped like a mirror.</li>
-            <li><strong>Body tracking:</strong> <code>ml5.bodyPose()</code> loads the model and <code>detectStart()</code> keeps checking the webcam. Each time it finds me, <code>handleResults()</code> gets my shoulder and wrist positions.</li>
-            <li><strong>Arm height:</strong> I compare each wrist to its shoulder and turn it into a number from 0 (arm down) to 1 (arm over my head).</li>
-            <li><strong>Wings only grow:</strong> if my arm goes higher than before, the wing opens more. If I lower it, the wing stays.</li>
-            <li><strong>Getting darker:</strong> the variable <code>pressed</code> adds up how much my arms move. The <code>fill()</code> color goes down as <code>pressed</code> goes up, so the angel darkens with every sweep.</li>
-            <li><strong>Drawing the angel:</strong> the wings and legs are <code>arc()</code> shapes in <code>PIE</code> mode so they look like fans. The body and head are <code>ellipse()</code> shapes.</li>
+            <li><strong>Webcam and model:</strong> <code>createCapture(VIDEO)</code> turns on the camera, <code>ml5.imageClassifier()</code> loads my Teachable Machine model, and <code>classifyStart()</code> keeps checking the webcam. Each guess is saved in <code>label</code>.</li>
+            <li><strong>Steps:</strong> <code>cookStep</code> keeps track of which step I'm on, and <code>if</code> statements set the pose and banner text for each one.</li>
+            <li><strong>Filling the bar:</strong> if <code>label</code> matches the pose for the step, <code>progress</code> goes up. When it's full and I stop, it moves to the next step. If it goes way past full, the step starts over. A wrong pose makes <code>progress</code> go down.</li>
+            <li><strong>Flip and catch:</strong> the flip pose sets <code>inAir</code> to true and <code>airTimer</code> counts up. The pancake goes up, turns over, and comes down. Catching before the timer runs out finishes the game.</li>
+            <li><strong>Messages:</strong> <code>message</code> and <code>messageTimer</code> show a pop-up like "Nice catch!" for a few seconds.</li>
+            <li><strong>Drawing:</strong> the bowl, pan, and pancakes are made from <code>ellipse()</code>, <code>arc()</code>, and <code>rect()</code>, and the pancake grows or changes color based on <code>progress</code>.</li>
         </ul>
+    </div>
+
+    <h2>Where it's at</h2>
+    <div class="card">
+        <p>The Teachable Machine part is done: I trained a model on my hand poses, connected it to p5.js with ml5.js, and the game reacts to what it sees. The game steps, timers, and pop-ups all work.</p>
+        <p>The hand motions might need to be rethought. Some poses are too similar, so the model mixes them up, and Teachable Machine only looks at one picture at a time, so it can't capture real motions like whisking in a circle or flipping with a flick.</p>
+        <p>The next version might work better with ml5 handPose or bodyPose instead. They track where my hands and arms actually are, so the game could check real movement:</p>
+        <ul>
+            <li><strong>Whisk:</strong> handPose follows my hand moving in a circle.</li>
+            <li><strong>Pour:</strong> handPose checks that my hand tilts.</li>
+            <li><strong>Flip:</strong> bodyPose sees my wrist move up fast above my shoulder.</li>
+            <li><strong>Catch:</strong> bodyPose sees both wrists come together.</li>
+        </ul>
+        <p>The tradeoff is that handPose and bodyPose tracking can jump around, so I would need to look at big movements instead of exact positions.</p>
     </div>
 
     <h2>What I learned</h2>
     <div class="card">
-        <p>At first I tried drawing marks exactly where the webcam saw my hands. Because the tracking jumps around, it came out blurry and messy every time. Switching to just how high my arms are made the angel clean and easy to control, and it still feels like sweeping through snow.</p>
-        <p>Next, I want to add falling snow and a way to start over.</p>
+        <p>Teachable Machine works best when every pose looks very different, and when I train it in the same place I play. It can't see motion, so I designed the game around poses and timing instead, like holding a pose until the bar fills and stopping on time. That limit actually made the game more fun, because stopping at the right moment and catching the pancake became the challenge.</p>
+        <p>Next, I want to add a score with stars at the end, a little chef character that reacts to how I'm doing, more recipes, and try rebuilding the motions with handPose or bodyPose so the game can tell where my hands are and how they're moving.</p>
     </div>
 
 </main>

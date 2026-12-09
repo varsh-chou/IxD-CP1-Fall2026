@@ -1,12 +1,18 @@
 let video
-let bodyPose
+let classifier
+let label = "waiting..."
 
-let leftWing = 0     // how much of the left wing is pressed: 0 = none, 1 = all the way up
-let rightWing = 0    // same for the right wing
+// your Teachable Machine link (keep the / at the end)
+let modelURL = "https://teachablemachine.withgoogle.com/models/hWYM1dDzv/"
 
-let pressed = 0      // how much you have moved your arms: more moving = darker snow
-let lastLeft = 0     // how high each arm was last time
-let lastRight = 0
+let cookStep = 1        // 1 = whisk, 2 = pour, 3 = flip, 4 = done
+let progress = 0    // fills up from 0 to 100 on each step
+
+let message = ""        // pop-up message like "Oh no, too much!"
+let messageTimer = 0    // how many more frames to show the message
+
+let inAir = false       // is the pancake flying?
+let airTimer = 0        // how long it has been in the air
 
 async function setup() {
   createCanvas(640, 480)
@@ -14,67 +20,193 @@ async function setup() {
   video = createCapture(VIDEO, {flipped: true})
   video.size(640, 480)
   video.hide()
-  bodyPose = await ml5.bodyPose({flipped: true});
-  bodyPose.detectStart(video, handleResults)
+  classifier = await ml5.imageClassifier(modelURL + "model.json", {flipped: true})
+  classifier.classifyStart(video, gotResult)
 }
 
 function draw() {
-  background(238, 244, 252)   // snow
+  background(253, 246, 236)   // cream kitchen wall
   noStroke()
 
-  // pressed snow: starts light and gets darker the more you move
-  fill(195 - pressed*4, 212 - pressed*3.5, 238 - pressed*2)
+  // counter
+  fill(240, 222, 196)
+  rect(0, 360, 640, 120)
+  fill(226, 204, 172)
+  rect(0, 360, 640, 8)
 
-  // wings: half circle fans that open from your shoulders up toward your head
-  arc(305, 200, 360, 360, PI*0.62, PI*0.62 + PI*0.7*leftWing, PIE)
-  arc(335, 200, 360, 360, PI*0.38 - PI*0.7*rightWing, PI*0.38, PIE)
-
-  // legs: a fan spreading down like a skirt
-  arc(320, 290, 360, 380, PI*0.3, PI*0.7, PIE)
-
-  // body and head
-  ellipse(320, 250, 90, 190)
-  ellipse(320, 120, 80, 90)
-}
-
-function handleResults(results){
-  if(results.length > 0){
-    let pose = results[0]
-
-    // how high is each hand compared to its shoulder? (0 = down at your side, 1 = over your head)
-    let leftRaise = (pose.left_shoulder.y - pose.left_wrist.y + 150) / 300
-    let rightRaise = (pose.right_shoulder.y - pose.right_wrist.y + 150) / 300
-
-    // the wings only grow, like pressing into real snow
-    if(leftRaise > leftWing){
-      leftWing = leftRaise
-    }
-    if(rightRaise > rightWing){
-      rightWing = rightRaise
-    }
-
-    // how much did each arm move since last time? (make it positive if it moved down)
-    let leftMove = leftRaise - lastLeft
-    if(leftMove < 0){
-      leftMove = -leftMove
-    }
-    let rightMove = rightRaise - lastRight
-    if(rightMove < 0){
-      rightMove = -rightMove
-    }
-    pressed += leftMove + rightMove
-    lastLeft = leftRaise
-    lastRight = rightRaise
-
-    // limits
-    if(leftWing > 1){
-      leftWing = 1
-    }
-    if(rightWing > 1){
-      rightWing = 1
-    }
-    if(pressed > 20){
-      pressed = 20       // darkest the snow can get
+  // which hand move does this step need?
+  let goal = ""
+  let instruction = ""
+  if(cookStep == 1){
+    goal = "whisk"
+    instruction = "Whisk the batter"
+  }
+  if(cookStep == 2){
+    goal = "pour"
+    instruction = "Pour it in the pan"
+  }
+  if(cookStep == 3){
+    goal = "flip"
+    instruction = "Flip the pancake"
+    if(inAir == true){
+      goal = "catch"
+      instruction = "Catch it!"
     }
   }
-}
+  if(cookStep == 4){
+    instruction = "Pancakes are ready!"
+  }
+
+  if(cookStep < 3){
+    // doing the right move fills the bar
+    if(label == goal){
+      progress += 0.5
+    }
+
+    // bar is full and you stopped: on to the next step
+    if(progress >= 100 && label != goal){
+      cookStep += 1
+      progress = 0
+      message = "Perfect!"
+      messageTimer = 90
+    }
+
+    // doing a different move before the bar is full
+    if(progress < 100 && label != goal && label != "nothing" && label != "waiting..."){
+      progress -= 0.3
+      message = "Oops, wrong move!"
+      messageTimer = 60
+    }
+    if(progress < 0){
+      progress = 0
+    }
+
+    // kept going way after the bar was full
+    if(progress > 160){
+      progress = 0
+      message = "Oh no, too much!"
+      messageTimer = 120
+    }
+  }
+
+  // when the bar is full, tell them to stop
+  if(progress >= 100){
+    instruction = "Stop!"
+  }
+
+  // step 3: flip the pancake up, then catch it before it falls
+  if(cookStep == 3){
+    if(inAir == false && label == "flip"){
+      inAir = true
+      airTimer = 0
+    }
+    if(inAir == true){
+      airTimer += 1
+      if(label == "catch" && airTimer > 40){
+        inAir = false
+        cookStep = 4
+        message = "Nice catch!"
+        messageTimer = 90
+      }
+      if(airTimer > 150){
+        inAir = false
+        message = "Oh no, you dropped it!"
+        messageTimer = 120
+      }
+    }
+  }
+
+  // step 1: bowl of batter, lumps get smaller as you whisk
+  if(cookStep == 1){
+    fill(150, 195, 230)
+    arc(320, 230, 320, 240, 0, PI, PIE)          // bowl
+    fill(130, 178, 218)
+    ellipse(320, 230, 320, 70)                   // rim
+    fill(255, 232, 175)
+    ellipse(320, 230, 290, 54)                   // batter
+    fill(232, 198, 128)
+    if(progress < 100){
+      ellipse(270, 226, 30 - progress*0.3, 14 - progress*0.14)   // lumps
+      ellipse(340, 236, 36 - progress*0.36, 16 - progress*0.16)
+      ellipse(380, 224, 24 - progress*0.24, 12 - progress*0.12)
+    }
+    // whisking too long splashes batter everywhere
+    if(progress > 100){
+      fill(255, 232, 175)
+      ellipse(140, 200, (progress - 100)*0.6, (progress - 100)*0.4)
+      ellipse(500, 180, (progress - 100)*0.5, (progress - 100)*0.35)
+      ellipse(450, 320, (progress - 100)*0.4, (progress - 100)*0.3)
+      ellipse(190, 330, (progress - 100)*0.5, (progress - 100)*0.3)
+    }
+  }
+
+  // step 2: pan, the pancake spreads as you pour
+  if(cookStep == 2){
+    fill(70, 70, 82)
+    rect(470, 252, 150, 20)                      // handle
+    ellipse(320, 260, 320, 190)                  // pan
+    fill(95, 95, 108)
+    ellipse(320, 260, 280, 160)                  // inside of the pan
+    fill(255, 232, 175)
+    ellipse(320, 260, progress*2.4, progress*1.35)  // pancake (too much spills over the pan)
+  }
+
+  // step 3: the pancake flies up, turns over, and comes back down
+  if(cookStep == 3){
+    fill(70, 70, 82)
+    rect(470, 252, 150, 20)
+    ellipse(320, 260, 320, 190)
+    fill(95, 95, 108)
+    ellipse(320, 260, 280, 160)
+
+    let y = 260
+    let h = 135
+    fill(255, 232, 175)                          // uncooked side up
+    if(inAir == true && airTimer < 60){
+      y = 260 - airTimer*3                       // going up
+      h = 135 - airTimer*2.2                     // turning over
+    }
+    if(inAir == true && airTimer >= 60){
+      y = 80 + (airTimer - 60)*3                 // falling down
+      h = (airTimer - 60)*1.5
+      if(h > 135){
+        h = 135
+      }
+      fill(228, 160, 88)                         // golden side up
+    }
+    ellipse(320, y, 240, h)
+  }
+
+  // step 4: a stack of pancakes with syrup and butter
+  if(cookStep == 4){
+    fill(255)
+    ellipse(320, 340, 340, 50)                   // plate
+    fill(196, 120, 58)                           // pancake edges
+    ellipse(320, 323, 260, 60)
+    ellipse(320, 298, 260, 60)
+    ellipse(320, 273, 260, 60)
+    fill(228, 160, 88)                           // pancake tops
+    ellipse(320, 315, 260, 60)
+    ellipse(320, 290, 260, 60)
+    ellipse(320, 265, 260, 60)
+    fill(150, 78, 30)
+    ellipse(320, 262, 180, 36)                   // syrup
+    ellipse(250, 278, 14, 22)                    // syrup drips
+    ellipse(395, 280, 12, 18)
+    fill(255, 236, 140)
+    rect(302, 244, 36, 20)                       // butter
+  }
+
+  // banner at the top
+  fill(238, 132, 150)
+  rect(0, 0, 640, 70)
+  fill(255)
+  textAlign(CENTER)
+  textStyle(BOLD)
+  textSize(30)
+  text(instruction, 320, 46)
+  textStyle(NORMAL)
+
+  // step dots: one for each step
+  fill(238, 132, 150)
+  ellipse(290, 95, 12,
