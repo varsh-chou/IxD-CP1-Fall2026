@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancake Time</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #FFF6EC; color: #5A3C32; line-height: 1.6; font-size: 17px; }
+        main { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+        h1 { font-family: "Press Start 2P", monospace; font-size: 30px; color: #E57A93; margin: 0 0 14px; line-height: 1.4; }
+        h2 { font-family: "Fredoka", Arial, sans-serif; font-weight: 600; font-size: 26px; margin: 44px 0 10px; }
+        h3 { font-family: "Fredoka", Arial, sans-serif; font-weight: 600; font-size: 19px; margin: 18px 0 4px; }
+        .subtitle { color: #96786E; margin: 0 0 24px; }
+        .card { background: #FFFFFF; border: 2px solid #F6C4C0; border-radius: 16px; padding: 16px 22px; margin: 12px 0; }
+        iframe { width: 100%; aspect-ratio: 640 / 480; border: 2px solid #F6C4C0; border-radius: 16px; background: #FFF1DE; }
+        img { width: 100%; display: block; border-radius: 10px; }
+        .caption { font-size: 15px; color: #96786E; margin: 8px 2px 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        .grid .card { margin: 0; }
+        ul { padding-left: 22px; margin: 6px 0; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+<main>
+
+    <h1>PANCAKE TIME</h1>
+    <p class="subtitle">A pixel cooking game you play by moving your hand</p>
+
+    <iframe src="index.html" title="Pancake Time game" allow="camera"></iframe>
+    <p class="caption">Allow the camera and hold your hand up in front of it. Circle your hand to whisk, tip it over to pour, and flick it up to flip.</p>
+
+    <h2>The idea</h2>
+    <div class="card">
+        <p>Pancake Time is inspired by Cooking Mama, where every cooking step is a small mini game with a simple motion and quick feedback. I wanted to make one where you don't need a controller. You just make the real cooking motions with your hand, and the webcam follows along.</p>
+        <p>You make one pancake in three steps: whisk the batter, pour it into the pan, then wait for it to cook and flip it at the right time. A little egg chef smiles when you do well and frowns when you mess up.</p>
+    </div>
+
+    <h2>How to play</h2>
+    <div class="card">
+        <img src="images/hand-moves.png" alt="The hand moves: nothing, whisk, pour, flip">
+        <ul>
+            <li><strong>Whisk:</strong> move your hand in circles with your fingers up. When the bar is full it says ALL MIXED! Put your hand down to move on.</li>
+            <li><strong>Pour:</strong> tip your hand over so your fingers point down, like tipping a pitcher. When it says ALL POURED! put your hand down.</li>
+            <li><strong>Flip:</strong> wait while the pancake cooks. When the bar turns green and says FLIP NOW! flick your hand up fast.</li>
+            <li><strong>Mistakes:</strong> keep going too long and you get TOO MUCH! Flip too soon and you get TOO EARLY! Wait too long and it's BURNT!</li>
+        </ul>
+    </div>
+    <div class="card">
+        <img src="images/how-it-works.png" alt="How it works: hand, ml5 handPose, movement, move, game">
+        <p class="caption">ml5 handPose finds my wrist and knuckles. The code checks how far my hand moved and which way my fingers point, then turns that into a move.</p>
+    </div>
+
+    <h2>The game</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="images/game-whisk.png" alt="Whisking the batter">
+            <p class="caption">Whisk: the bar fills and the lump in the batter shrinks.</p>
+        </div>
+        <div class="card">
+            <img src="images/game-all-mixed.png" alt="ALL MIXED with a full green bar">
+            <p class="caption">All mixed: the bar turns green. Put your hand down to move on.</p>
+        </div>
+        <div class="card">
+            <img src="images/game-get-ready.png" alt="GET READY break with PERFECT message">
+            <p class="caption">A short break between steps so you're ready for the next move.</p>
+        </div>
+        <div class="card">
+            <img src="images/game-pour.png" alt="Pouring batter into the pan">
+            <p class="caption">Pour: batter pours in and the pancake spreads.</p>
+        </div>
+        <div class="card">
+            <img src="images/game-wait.png" alt="WAIT while the pancake cooks">
+            <p class="caption">Wait: the pancake browns while the bar fills.</p>
+        </div>
+        <div class="card">
+            <img src="images/game-flipping.png" alt="The pancake flying up">
+            <p class="caption">Flip now: flick your hand up and the pancake flies.</p>
+        </div>
+        <div class="card">
+            <img src="images/game-too-early.png" alt="TOO EARLY with a mad chef">
+            <p class="caption">Too early: the chef gets mad.</p>
+        </div>
+        <div class="card">
+            <img src="images/game-done.png" alt="Stack of pancakes with NICE FLIP">
+            <p class="caption">Done: a stack of pancakes and a happy chef.</p>
+        </div>
+    </div>
+
+    <h2>Answering the brief</h2>
+    <div class="card">
+        <h3>What can the technology do?</h3>
+        <p>handPose tracks my hand every frame, so it can see real movement: how far my hand moves, how fast it jumps up, and which way my fingers point. That let me use actual cooking motions instead of still poses.</p>
+
+        <h3>What can't it do?</h3>
+        <ul>
+            <li>It loses my hand for a split second when I move fast, so I had to keep the move going for a moment instead of dropping to "nothing".</li>
+            <li>It doesn't know what I mean. A whisk and a pour both move my hand, so I had to decide the rules myself (fingers up and moving is whisk, fingers tipped is pour).</li>
+            <li>It needs my hand fully in view and facing the camera. If I turn my hand sideways it can lose track.</li>
+        </ul>
+
+        <h3>How subtle can the moves be?</h3>
+        <p>Not very subtle. Big, clear differences work best: circling, tipping all the way over, and a fast flick. Small tilts or slow circles got mixed up with "nothing".</p>
+
+        <h3>What's easy and what's hard?</h3>
+        <ul>
+            <li><strong>Easy:</strong> finding the hand, and using one clear motion like a fast flick.</li>
+            <li><strong>Hard:</strong> telling similar moves apart. Whisk and pour kept getting confused, and whisk kept flickering to "nothing", so I tuned the numbers a lot.</li>
+        </ul>
+
+        <h3>Big idea and backup plans</h3>
+        <ul>
+            <li><strong>Plan A (big idea):</strong> a full cooking game with many recipes, a score, and moves that check speed and direction.</li>
+            <li><strong>Plan B (what I built):</strong> one recipe with three hand moves and timing challenges.</li>
+            <li><strong>Plan C:</strong> two moves only, like whisk and flip.</li>
+            <li><strong>If nothing works:</strong> any hand in view moves the recipe forward one step.</li>
+        </ul>
+    </div>
+
+    <h2>What I tried that didn't work</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="images/explore-label-mismatch.png" alt="Teachable Machine label not matching">
+            <p class="caption">Teachable Machine image model: the label said "Whisk" but the game didn't count it, because the class name had a capital letter and a space.</p>
+        </div>
+        <div class="card">
+            <img src="images/explore-mixed-up.png" alt="Pour mixed up with flip">
+            <p class="caption">The image model mixed up poses that looked alike, so I got OOPS while doing the right move.</p>
+        </div>
+        <div class="card">
+            <img src="images/one-frame.png" alt="Teachable Machine sees one picture at a time">
+            <p class="caption">Teachable Machine only looks at one picture at a time, so it can't tell if I'm actually whisking in a circle.</p>
+        </div>
+        <div class="card">
+            <img src="images/try-bodypose-moves.png" alt="bodyPose moves">
+            <p class="caption">bodyPose with arm moves: whisk and pour kept registering as the same move, and I had to stand far back.</p>
+        </div>
+        <div class="card">
+            <img src="images/try-teachable-poses.png" alt="Teachable Machine pose poses">
+            <p class="caption">Teachable Machine pose model: still poses didn't feel like real cooking, and the model was hard to load.</p>
+        </div>
+        <div class="card">
+            <img src="images/hand-moves.png" alt="Final hand moves">
+            <p class="caption">What worked: handPose with real hand movements, which I could tune myself.</p>
+        </div>
+    </div>
+
+    <h2>Process</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="images/v1-first-version.png" alt="First version">
+            <p class="caption">1. First version with Teachable Machine and simple shapes.</p>
+        </div>
+        <div class="card">
+            <img src="images/v2-flip-and-catch.png" alt="Flip and catch version">
+            <p class="caption">2. Adding a flip and catch with a timer.</p>
+        </div>
+        <div class="card">
+            <img src="images/v3-cartoon.png" alt="Cartoon version with outlines">
+            <p class="caption">3. Trying thick cartoon outlines. Too bright and harsh.</p>
+        </div>
+        <div class="card">
+            <img src="images/v4-clay.png" alt="Clay style version">
+            <p class="caption">4. A soft clay look with shadows.</p>
+        </div>
+        <div class="card">
+            <img src="images/v5-blurry-pixels.png" alt="Blurry pixel version">
+            <p class="caption">5. First pixel try. It came out blurry.</p>
+        </div>
+        <div class="card">
+            <img src="images/v6-chunky-pixels.png" alt="Chunky pixel version">
+            <p class="caption">6. Drawing shapes out of little squares made it crisp, but too chunky.</p>
+        </div>
+        <div class="card">
+            <img src="images/v7-egg-chef.png" alt="Pixel version with egg chef">
+            <p class="caption">7. Adding the egg chef who reacts to how I'm doing.</p>
+        </div>
+        <div class="card">
+            <img src="images/game-whisk.png" alt="Final version">
+            <p class="caption">8. Final: smaller pixels, three hand moves, and breaks between steps.</p>
+        </div>
+    </div>
+
+    <h2>What I learned</h2>
+    <div class="card">
+        <p>The hardest part wasn't the drawing, it was getting the moves to feel right. I went through Teachable Machine, bodyPose, and handPose before it worked. handPose was the best fit because it follows real movement, but I had to keep tuning the numbers so whisk, pour, and nothing didn't get mixed up.</p>
+        <p>Next, I want to add a score with stars, a way to play again without refreshing, and more recipes.</p>
+    </div>
+
+</main>
+</body>
+</html>
