@@ -2,7 +2,7 @@
 
 let video
 let handPose
-let label = "nothing"     // the move you're doing: "whisk", "pour", "flip", or "nothing"
+let label = "loading..." // the move you're doing: "whisk", "pour", "flip", or "nothing"
 
 let lastX = 0             // where your hand was last time
 let lastY = 0
@@ -25,18 +25,24 @@ let px = 4                // size of one pixel square
 
 // ---------- setup ----------
 
-async function setup() {
+function setup() {
   createCanvas(640, 480)
 
   video = createCapture(VIDEO, {flipped: true})
   video.size(640, 480)
   video.hide()
-  handPose = await ml5.handPose({flipped: true});
-  handPose.detectStart(video, handleResults)
 
   textFont("Press Start 2P")
   textAlign(CENTER)
   noStroke()
+
+  startHands()            // load handPose in the background so the game shows right away
+}
+
+// load handPose, then start watching your hand
+async function startHands(){
+  handPose = await ml5.handPose({flipped: true});
+  handPose.detectStart(video, handleResults)
 }
 
 
@@ -139,7 +145,8 @@ function draw() {
     mood = "angry"
   }
   drawChef(80, 270, mood)
-    // 7. draw the food
+
+  // 7. draw the food
   if(cookStep == 1){
     fill(170, 208, 238)
     pixelEllipse(320, 220, 320, 240)           // bowl
@@ -212,8 +219,10 @@ function draw() {
   }
 
   // 9. the bar at the bottom
-  fill(255)
-  rect(176, 388, 448, 32)                      // empty bar
+  if(cookStep < 4){
+    fill(255)
+    rect(176, 388, 448, 32)                    // empty bar
+  }
   if(cookStep < 3){
     fill(242, 152, 170)                        // pink
     if(progress > 100){
@@ -252,8 +261,10 @@ function draw() {
   image(video, 16, 376, 136, 96)
   fill(150, 110, 100)
   textSize(16)
-  text(label + "  motion: " + round(motion), 400, 462)   // the number helps you test
+  text(label, 400, 462)
 }
+
+
 // ---------- show a pop-up message ----------
 
 function showMessage(words, good){
