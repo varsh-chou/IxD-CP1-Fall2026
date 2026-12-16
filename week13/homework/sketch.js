@@ -261,7 +261,7 @@ function draw() {
   image(video, 16, 376, 136, 96)
   fill(150, 110, 100)
   textSize(16)
-  text(label, 400, 462)
+  text(label + "  motion: " + round(motion), 400, 462)
 }
 
 
