@@ -39,7 +39,7 @@
 
     <h2>How to play</h2>
     <div class="card">
-        <img src="images/hand-moves.png" alt="The hand moves: nothing, whisk, pour, flip">
+        <img src="images/px-diagram-hand-moves.png" alt="The hand moves: nothing, whisk, pour, flip">
         <ul>
             <li><strong>Whisk:</strong> move your hand in circles with your fingers up. When the bar is full it says ALL MIXED! Put your hand down to move on.</li>
             <li><strong>Pour:</strong> tip your hand over so your fingers point down, like tipping a pitcher. When it says ALL POURED! put your hand down.</li>
@@ -48,42 +48,46 @@
         </ul>
     </div>
     <div class="card">
-        <img src="images/how-it-works.png" alt="How it works: hand, ml5 handPose, movement, move, game">
+        <img src="images/px-diagram-game-flow.png" alt="Game flow: whisk, pour, wait, flip, done, and the ways to mess up">
+        <p class="caption">How the game plays, and the ways you can mess up.</p>
+    </div>
+    <div class="card">
+        <img src="images/px-diagram-how-it-works.png" alt="How it works: hand, ml5 handPose, movement, move, game">
         <p class="caption">ml5 handPose finds my wrist and knuckles. The code checks how far my hand moved and which way my fingers point, then turns that into a move.</p>
     </div>
 
     <h2>The game</h2>
     <div class="grid">
         <div class="card">
-            <img src="images/game-whisk.png" alt="Whisking the batter">
+            <img src="images/px-screen-1-whisk.png" alt="Whisking the batter">
             <p class="caption">Whisk: the bar fills and the lump in the batter shrinks.</p>
         </div>
         <div class="card">
-            <img src="images/game-all-mixed.png" alt="ALL MIXED with a full green bar">
+            <img src="images/px-screen-2-all-mixed.png" alt="ALL MIXED with a full green bar">
             <p class="caption">All mixed: the bar turns green. Put your hand down to move on.</p>
         </div>
         <div class="card">
-            <img src="images/game-get-ready.png" alt="GET READY break with PERFECT message">
+            <img src="images/px-screen-3-get-ready.png" alt="GET READY break with PERFECT message">
             <p class="caption">A short break between steps so you're ready for the next move.</p>
         </div>
         <div class="card">
-            <img src="images/game-pour.png" alt="Pouring batter into the pan">
+            <img src="images/px-screen-4-pour.png" alt="Pouring batter into the pan">
             <p class="caption">Pour: batter pours in and the pancake spreads.</p>
         </div>
         <div class="card">
-            <img src="images/game-wait.png" alt="WAIT while the pancake cooks">
+            <img src="images/px-screen-5-wait.png" alt="WAIT while the pancake cooks">
             <p class="caption">Wait: the pancake browns while the bar fills.</p>
         </div>
         <div class="card">
-            <img src="images/game-flipping.png" alt="The pancake flying up">
+            <img src="images/px-screen-7-flipping.png" alt="The pancake flying up">
             <p class="caption">Flip now: flick your hand up and the pancake flies.</p>
         </div>
         <div class="card">
-            <img src="images/game-too-early.png" alt="TOO EARLY with a mad chef">
+            <img src="images/px-screen-8-too-early.png" alt="TOO EARLY with a mad chef">
             <p class="caption">Too early: the chef gets mad.</p>
         </div>
         <div class="card">
-            <img src="images/game-done.png" alt="Stack of pancakes with NICE FLIP">
+            <img src="images/px-screen-9-done.png" alt="Stack of pancakes with NICE FLIP">
             <p class="caption">Done: a stack of pancakes and a happy chef.</p>
         </div>
     </div>
@@ -121,27 +125,27 @@
     <h2>What I tried that didn't work</h2>
     <div class="grid">
         <div class="card">
-            <img src="images/explore-label-mismatch.png" alt="Teachable Machine label not matching">
+            <img src="images/px-tried-1-label-mismatch.png" alt="Teachable Machine label not matching">
             <p class="caption">Teachable Machine image model: the label said "Whisk" but the game didn't count it, because the class name had a capital letter and a space.</p>
         </div>
         <div class="card">
-            <img src="images/explore-mixed-up.png" alt="Pour mixed up with flip">
+            <img src="images/px-tried-2-mixed-up.png" alt="Pour mixed up with flip">
             <p class="caption">The image model mixed up poses that looked alike, so I got OOPS while doing the right move.</p>
         </div>
         <div class="card">
-            <img src="images/one-frame.png" alt="Teachable Machine sees one picture at a time">
+            <img src="images/px-tried-3-one-picture.png" alt="Teachable Machine sees one picture at a time">
             <p class="caption">Teachable Machine only looks at one picture at a time, so it can't tell if I'm actually whisking in a circle.</p>
         </div>
         <div class="card">
-            <img src="images/try-bodypose-moves.png" alt="bodyPose moves">
+            <img src="images/px-tried-4-bodypose.png" alt="bodyPose moves">
             <p class="caption">bodyPose with arm moves: whisk and pour kept registering as the same move, and I had to stand far back.</p>
         </div>
         <div class="card">
-            <img src="images/try-teachable-poses.png" alt="Teachable Machine pose poses">
+            <img src="images/px-tried-5-teachable-poses.png" alt="Teachable Machine pose poses">
             <p class="caption">Teachable Machine pose model: still poses didn't feel like real cooking, and the model was hard to load.</p>
         </div>
         <div class="card">
-            <img src="images/hand-moves.png" alt="Final hand moves">
+            <img src="images/px-diagram-hand-moves.png" alt="Final hand moves">
             <p class="caption">What worked: handPose with real hand movements, which I could tune myself.</p>
         </div>
     </div>
@@ -149,35 +153,35 @@
     <h2>Process</h2>
     <div class="grid">
         <div class="card">
-            <img src="images/v1-first-version.png" alt="First version">
+            <img src="images/px-process-1-first-version.png" alt="First version">
             <p class="caption">1. First version with Teachable Machine and simple shapes.</p>
         </div>
         <div class="card">
-            <img src="images/v2-flip-and-catch.png" alt="Flip and catch version">
+            <img src="images/px-process-2-flip-and-catch.png" alt="Flip and catch version">
             <p class="caption">2. Adding a flip and catch with a timer.</p>
         </div>
         <div class="card">
-            <img src="images/v3-cartoon.png" alt="Cartoon version with outlines">
+            <img src="images/px-process-3-cartoon.png" alt="Cartoon version with outlines">
             <p class="caption">3. Trying thick cartoon outlines. Too bright and harsh.</p>
         </div>
         <div class="card">
-            <img src="images/v4-clay.png" alt="Clay style version">
+            <img src="images/px-process-4-clay.png" alt="Clay style version">
             <p class="caption">4. A soft clay look with shadows.</p>
         </div>
         <div class="card">
-            <img src="images/v5-blurry-pixels.png" alt="Blurry pixel version">
+            <img src="images/px-process-5-blurry-pixels.png" alt="Blurry pixel version">
             <p class="caption">5. First pixel try. It came out blurry.</p>
         </div>
         <div class="card">
-            <img src="images/v6-chunky-pixels.png" alt="Chunky pixel version">
+            <img src="images/px-process-6-chunky-pixels.png" alt="Chunky pixel version">
             <p class="caption">6. Drawing shapes out of little squares made it crisp, but too chunky.</p>
         </div>
         <div class="card">
-            <img src="images/v7-egg-chef.png" alt="Pixel version with egg chef">
+            <img src="images/px-process-7-egg-chef.png" alt="Pixel version with egg chef">
             <p class="caption">7. Adding the egg chef who reacts to how I'm doing.</p>
         </div>
         <div class="card">
-            <img src="images/game-whisk.png" alt="Final version">
+            <img src="images/px-screen-1-whisk.png" alt="Final version">
             <p class="caption">8. Final: smaller pixels, three hand moves, and breaks between steps.</p>
         </div>
     </div>
